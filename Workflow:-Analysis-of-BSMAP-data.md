@@ -36,7 +36,7 @@ directlink:
     
 <hr>
 
-###One of the first points of information that we are interested in is how many CpG loci is there information for?
+### Interested in is how many CpG loci is there information for?
 
 The following query will get all lines where CG are in the 3rd and 4th position.  
 
@@ -48,10 +48,18 @@ The following query will get all lines where CG are in the 3rd and 4th position.
     
  <img src="https://www.evernote.com/shard/s10/sh/ea1d91af-c92b-4461-a979-c357dce141ff/285518308334e0dfb6eed38f1eb2902e/deep/0/Screenshot%205/24/13%2010:45%20AM.png" width = "60%" "alt="Screenshot%205/24/13%2010:45%20AM" />
  
+  <hr>
 
-### To Count the number of instances in this query
+
+### To count the number of instances in this query
  
 <img src = "http://25.media.tumblr.com/71b286219406760ca7e8091e3b5b73f6/tumblr_mnbehrZ7b71qmcl6do1_400.png"/>
  
  
+   <hr>
+
+### How to convert methratio file to gff format
+In this case will make GFF only of CpGs, where there is at least 10x coverage.
+
+more soon
  
