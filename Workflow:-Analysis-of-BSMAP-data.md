@@ -28,7 +28,7 @@ This file was uploaded to SQLShare using python script
     python singleupload.py sr320@washington.edu c8APIKEYAPIKEYAPIKEY5c15c /Volumes/web/cnidarian/BiGO_betty_plain_methratio_v1.txt
 
 <hr>
-<img src="https://www.evernote.com/shard/s10/sh/dd8451a7-99fc-4d00-bf70-071d073a9044/5eb549aff8cbcc2a14eb5d473e317f29/deep/0/Screenshot%205/24/13%2010:34%20AM.png" alt="Screenshot%205/24/13%2010:34%20AM" />
+<img src="https://www.evernote.com/shard/s10/sh/dd8451a7-99fc-4d00-bf70-071d073a9044/5eb549aff8cbcc2a14eb5d473e317f29/deep/0/Screenshot%205/24/13%2010:34%20AM.png" width = "60%"alt="Screenshot%205/24/13%2010:34%20AM" />
 
 
 directlink:
@@ -46,7 +46,7 @@ The following query will get all lines where CG are in the 3rd and 4th position.
  
  <hr>
     
- <img src="https://www.evernote.com/shard/s10/sh/ea1d91af-c92b-4461-a979-c357dce141ff/285518308334e0dfb6eed38f1eb2902e/deep/0/Screenshot%205/24/13%2010:45%20AM.png" alt="Screenshot%205/24/13%2010:45%20AM" />
+ <img src="https://www.evernote.com/shard/s10/sh/ea1d91af-c92b-4461-a979-c357dce141ff/285518308334e0dfb6eed38f1eb2902e/deep/0/Screenshot%205/24/13%2010:45%20AM.png" width = "60%" "alt="Screenshot%205/24/13%2010:45%20AM" />
  
 
 ### To Count the number of instances in this query
