@@ -36,7 +36,7 @@ directlink:
     
 <hr>
 
-### Interested in is how many CpG loci is there information for?
+### Interested in how many CpG loci have methylation information?
 
 The following query will get all lines where CG are in the 3rd and 4th position.  
 
