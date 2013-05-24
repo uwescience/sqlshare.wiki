@@ -36,6 +36,22 @@ directlink:
     
 <hr>
 
-One of the first points of information that we are interested in is how many CpG loci is there information for?
+###One of the first points of information that we are interested in is how many CpG loci is there information for?
 
-The following query will get all lines where CG are in the 3rd and 4th position. 
+The following query will get all lines where CG are in the 3rd and 4th position.  
+
+    SELECT * FROM [sr320@washington.edu].[BiGO_betty_plain_methratio_v1.txt]​ betty where context like '__CG_'​​​​​​​​​​​​​ --_=single character wildcard​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​
+ 
+ 
+ 
+ <hr>
+    
+ <img src="https://www.evernote.com/shard/s10/sh/ea1d91af-c92b-4461-a979-c357dce141ff/285518308334e0dfb6eed38f1eb2902e/deep/0/Screenshot%205/24/13%2010:45%20AM.png" alt="Screenshot%205/24/13%2010:45%20AM" />
+ 
+
+### To Count the number of instances in this query
+ 
+<img src = "http://25.media.tumblr.com/71b286219406760ca7e8091e3b5b73f6/tumblr_mnbehrZ7b71qmcl6do1_400.png"/>
+ 
+ 
+ 
