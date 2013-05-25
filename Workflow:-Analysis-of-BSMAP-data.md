@@ -61,5 +61,31 @@ The following query will get all lines where CG are in the 3rd and 4th position.
 ### How to convert methratio file to gff format
 In this case will make GFF only of CpGs, where there is at least 10x coverage.
 
-more soon
+    SELECT 
+    chr as seqname,  
+    'methratio' as source,  
+    'CpG' as feature, 
+    pos as start,
+    pos + 1 as [end],
+    ratio as score,  
+    strand,  
+    '.' as frame,  
+    '.' as attribute  
+  
+    FROM [sr320@washington.edu].     
+    [BiGO_betty_plain_methratio_v1.txt] betty 
+    where 
+    context like '__CG_' --_=single character wildcard
+    and
+    CT_Count > 9`
+
+<img src="https://www.evernote.com/shard/s10/sh/43eba902-672e-4a7a-9c8b-6246f5496232/fbcc05cb68bdf5628760f1bca50a91d7/deep/0/Screenshot%205/25/13%207:47%20AM.jpg" alt="Screenshot%205/25/13%207:47%20AM" width = 60%/>
+    
+<hr>
+
+​<img src="https://www.evernote.com/shard/s10/sh/f5769f54-2538-4424-8aa8-0322ad91e3ea/28db871037c8fe3993e67e563bfbebd8/deep/0/Screenshot%205/25/13%207:52%20AM.jpg" alt="Screenshot%205/25/13%207:52%20AM" width = "80%" />
+
+<hr>
+<https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/BiGO_Methylation_oysterv9_GFF>
+<hr>
  
