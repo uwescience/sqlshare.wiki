@@ -77,7 +77,7 @@ In this case will make GFF only of CpGs, where there is at least 10x coverage.
     where 
     context like '__CG_' --_=single character wildcard
     and
-    CT_Count > 9`
+    CT_Count > 9
 
 <img src="https://www.evernote.com/shard/s10/sh/43eba902-672e-4a7a-9c8b-6246f5496232/fbcc05cb68bdf5628760f1bca50a91d7/deep/0/Screenshot%205/25/13%207:47%20AM.jpg" alt="Screenshot%205/25/13%207:47%20AM" width = 60%/>
     
