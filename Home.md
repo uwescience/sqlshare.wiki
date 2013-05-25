@@ -1,7 +1,7 @@
 Welcome to the sqlshare wiki! One primary use of this wiki is to document and share how SQLShare can be used from the basics to detailed workflows.
 
 ### Basics
-* Standard Queries
+* [Standard Queries] (https://github.com/uwescience/sqlshare/wiki/Standard-Queries)
 
 
 
