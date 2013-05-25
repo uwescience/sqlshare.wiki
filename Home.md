@@ -1,1 +1,15 @@
-Welcome to the sqlshare wiki!
+Welcome to the sqlshare wiki! One primary use of this wiki is to document and share how SQLShare can be used from the basics to specific workflows
+
+## Basics
+* Standard Queries
+
+
+
+## Tutorials
+* [SQLShare GeoMICS tutorial] (http://uwescience.github.io/sqlshare/)
+
+
+
+## Workflows and Examples
+* [Workflow: Analysis of BSMAP data] (https://github.com/uwescience/sqlshare/wiki/Workflow:-Analysis-of-BSMAP-data)
+* [Workflow: Transfer Coordinates from Genome to Transcriptome] (https://github.com/uwescience/sqlshare/wiki/Workflow:-Transfer-Coordinates-from-Genome-to-Transcriptome)
