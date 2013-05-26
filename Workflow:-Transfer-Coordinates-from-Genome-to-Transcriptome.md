@@ -68,7 +68,7 @@ Next step is to join the two files on Column9 (GeneID) and then change Start and
 <hr>
 
 Now this can be downloaded and used in Genome Browser (ie IGV)
-## NOTE- IGV (and likely other software does not want minus frame start and stop flipped
+_**NOTE Updated 3/26/13 - IGV (and likely other software does not want minus frame start and stop flipped**_
 
 <img src="https://www.evernote.com/shard/s10/sh/e09d9e2f-ef4b-4447-9896-9e51b969547b/906ba8e3a966a411da29e56c7439b372/deep/0/Screenshot%205/24/13%202:34%20PM.png" alt="Screenshot%205/24/13%202:34%20PM" width = "60%"/>
 <hr>
