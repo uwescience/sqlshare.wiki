@@ -62,5 +62,17 @@ Downloading file (CSV format)
 
 <img src="https://www.evernote.com/shard/s10/sh/8a2740b3-9e17-47d5-925f-99dc586e3e0d/ea2aebf8dc0887184282f6f1e4d87c5d/deep/0/Screenshot%205/26/13%202:46%20PM.jpg" alt="Screenshot%205/26/13%202:46%20PM" width = 60% />
 <hr>
+Converting CSV to Tab-delimited
 
+<img src="https://www.evernote.com/shard/s10/sh/fbda61f1-15de-4d91-ae26-4138cb040fce/796c298aa248ad59af99cef61eaadc24/deep/0/Screenshot%205/26/13%203:08%20PM.jpg" alt="Screenshot%205/26/13%203:08%20PM" width =70%/>
+<hr>
+In TextWrangler
+
+<img src="https://www.evernote.com/shard/s10/sh/432e7a78-33b4-4195-b097-b2841a5d720e/bbc953dc5c16261cd6f995f361b9e4a4/deep/0/Screenshot%205/26/13%203:10%20PM.jpg" alt="Screenshot%205/26/13%203:10%20PM" width = 60%/>
+<hr>
+Visualize file in IGV
+
+<img src="https://www.evernote.com/shard/s10/sh/f9519bf3-9eff-4ea2-88a7-52dfbed49c3b/df1c66c027d017f91d3e2cfe211ad1bc/deep/0/Screenshot%205/26/13%203:17%20PM.jpg" alt="Screenshot%205/26/13%203:17%20PM" width = 60% />
     
+    
+​
