@@ -25,29 +25,22 @@ Next step is to join the two files on Column9 (GeneID) and then change Start and
 <img src="https://www.evernote.com/shard/s10/sh/8d833949-a09b-45be-b142-ffecaf902dc6/b9985e140715f5da74bdefd95e30bca9/deep/0/Screenshot%205/24/13%202:01%20PM.png" alt="Screenshot%205/24/13%202:01%20PM" width = 70%/>
 <hr>
 
-**Query producing new coordinate system**  
 
-<img src="https://www.evernote.com/shard/s10/sh/ea3337d6-5d69-4cb0-97b9-2896242e0351/da1e5fa48d4498c56ec546a0512d40b2/deep/0/Screenshot%205/24/13%202:08%20PM.png" alt="Screenshot%205/24/13%202:08%20PM" width = 70%/>
-
-<hr>
-<img src="https://www.evernote.com/shard/s10/sh/7116a491-1efc-4138-aa8e-8ea1bc343a93/bdfa4c97fd99175e9553880cb9179997/deep/0/Screenshot%205/24/13%202:12%20PM.png" alt="Screenshot%205/24/13%202:12%20PM" width = 60%/>
-
-<hr>
 **Creating new GFF**
 
     SELECT
     cd.Column9 as seqname,  
     cd.Column2 as source,  
     cd.Column3 as feature, 
-   
+    
     Case when Column7 = '+'
     then Column4 - mRNA_start + 1
-    Else mRNA_end - Column4 + 1
+    Else mRNA_end - Column5 + 1
     END as start,
   
     Case when Column7 = '+'
     then Column5 - mRNA_start + 1
-    Else mRNA_end - Column5 + 1
+    Else mRNA_end - Column4 + 1
     END as [end],
   
     cd.Column6 as score,  
@@ -58,27 +51,16 @@ Next step is to join the two files on Column9 (GeneID) and then change Start and
     FROM 
     [sr320@washington.edu].[CDS GFF with Gene start and stop] cd
    
-    Order by Column1 Desc, Column9 --makes it easy to see big genes
-    
-<img src="https://www.evernote.com/shard/s10/sh/bdc51cbb-1256-4877-96f1-80c5f9a54251/03201a84927e6a94be1b36868847a213/deep/0/Screenshot%205/24/13%202:29%20PM.png" alt="Screenshot%205/24/13%202:29%20PM" width = "60%"/>  
-
-<img src="https://www.evernote.com/shard/s10/sh/e773d9c8-0364-41d1-ad89-0a81d9460a75/a81ee415349b8b7601a2c4d4c46f249e/deep/0/Screenshot%205/24/13%202:31%20PM.png" alt="Screenshot%205/24/13%202:31%20PM" width = "40%"/>
+    Order by Column1 Desc, Column9 --makes it easy to see big genes​​​
+        
 <hr>
-<https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%2540washington.edu/Gene%20Specific%20CDS%20GFF&q=>
+<img src="https://www.evernote.com/shard/s10/sh/0bc75d35-ffc7-4293-89d6-723e74b60337/8c728ccaadf11a6c48034a215102ecd7/deep/0/Screenshot%205/26/13%202:41%20PM.jpg" alt="Screenshot%205/26/13%202:41%20PM" width = 60%/>
 <hr>
-
-Now this can be downloaded and used in Genome Browser (ie IGV)
-
-_**NOTE Updated 3/26/13 - IGV (and likely other software) does not want minus frame start and stop flipped**_
-
-<img src="https://www.evernote.com/shard/s10/sh/e09d9e2f-ef4b-4447-9896-9e51b969547b/906ba8e3a966a411da29e56c7439b372/deep/0/Screenshot%205/24/13%202:34%20PM.png" alt="Screenshot%205/24/13%202:34%20PM" width = "60%"/>
+<https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/TJGR_GeneBased_CDS_GFF>
 <hr>
-<img src="https://www.evernote.com/shard/s10/sh/e12f9ec7-3f81-4d9b-94a9-91af0bf36719/3ec74d706b2c112e7949c4739cc1ea1c/deep/0/Screenshot%205/24/13%202:38%20PM.png" alt="Screenshot%205/24/13%202:38%20PM" width = "60%"/>
+Downloading file (CSV format)
+
+<img src="https://www.evernote.com/shard/s10/sh/8a2740b3-9e17-47d5-925f-99dc586e3e0d/ea2aebf8dc0887184282f6f1e4d87c5d/deep/0/Screenshot%205/26/13%202:46%20PM.jpg" alt="Screenshot%205/26/13%202:46%20PM" width = 60% />
 <hr>
-<img src="https://www.evernote.com/shard/s10/sh/8524a6e1-f9ba-4f99-9ceb-0aed11c9a7d2/593005e19016ed71f355120bb7fefce0/deep/0/Screenshot%205/24/13%202:41%20PM.png" alt="Screenshot%205/24/13%202:41%20PM" width = "60%"/>
-
-
 
     
-    
-​
