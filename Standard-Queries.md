@@ -1,4 +1,3 @@
-
 ###Rename columns in a table
 - Use "Edit Dataset" button in SQLShare
 - After executing the query, press the "Update Dataset" button below the query window.
@@ -69,7 +68,7 @@ _GROUP BY_ -- Groups the data by the terms in the specified column.
     Rel_CpG_pos,
     methratio,
     GOSlim_bin 
-    FROM [sr320@washington.edu].  [table_BiGill_Gene_Methratio_VD_rmdup.csv]
+    FROM [sr320@washington.edu].[table_BiGill_Gene_Methratio_VD_rmdup.csv]
     Where aspect = 'P'
     
  <hr>
