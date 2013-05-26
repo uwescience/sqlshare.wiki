@@ -1,3 +1,4 @@
+
 ###Rename columns in a table
 - Use "Edit Dataset" button in SQLShare
 - After executing the query, press the "Update Dataset" button below the query window.
@@ -60,4 +61,26 @@ _GROUP BY_ -- Groups the data by the terms in the specified column.
     SELECT * FROM [sr320@washington.edu].[table_QPX_Experiment_UniqueReads_simple.txt]
     LEFT JOIN [sr320@washington.edu].[QPX_CLC_experiment_Kal_tab.txt]
     ON [sr320@washington.edu].[table_QPX_Experiment_UniqueReads_simple.txt]."Feature ID"=[sr320@washington.edu].[QPX_CLC_experiment_Kal_tab.txt]."Feature ID"
- 
+ <hr>
+###Removing Duplicates Records
+	
+	SELECT distinct -- returns only distinct values
+    seqname,
+    Rel_CpG_pos,
+    methratio,
+    GOSlim_bin 
+    FROM [sr320@washington.edu].  [table_BiGill_Gene_Methratio_VD_rmdup.csv]
+    Where aspect = 'P'
+    
+ <hr>
+###Counting Records
+	Select Count (*) from
+    (SELECT 
+    seqname,
+    Rel_CpG_pos,
+    methratio,
+    GOSlim_bin 
+    FROM [sr320@washington.edu].[table_BiGill_Gene_Methratio_VD_rmdup.csv]
+    ) foo  -- note needs alias
+<hr>
+​
