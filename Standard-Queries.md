@@ -82,4 +82,19 @@ _GROUP BY_ -- Groups the data by the terms in the specified column.
     FROM [sr320@washington.edu].[table_BiGill_Gene_Methratio_VD_rmdup.csv]
     ) foo  -- note needs alias
 <hr>
-​
+
+###Operate depending on column value
+    SELECT
+    cd.Column9 as seqname,  
+    cd.Column2 as source,  
+    cd.Column3 as feature, 
+   
+    Case when Column7 = '+'
+    then Column4 - mRNA_start + 1
+    Else mRNA_end - Column4 + 1
+    END as start,
+  
+     
+    FROM 
+    [sr320@washington.edu].[CDS GFF with Gene start and stop] cd
+   
