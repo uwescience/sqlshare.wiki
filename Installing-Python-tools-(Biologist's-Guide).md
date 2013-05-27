@@ -1,8 +1,8 @@
-#Installing SQLShare Python tools
 
 Following instruction at
 <http://escience.washington.edu/get-help-now/sqlshare-python-api>
-
+<hr>
+This is a walk through of installing the python tools to interface with SQLShare on a Mac.
 <hr>
     ~ sr320$ svn co https://subversion.assembla.com/svn/sqlshare/pythonclient
 	Error validating server certificate for 'https://subversion.assembla.com:443':
@@ -84,4 +84,5 @@ _Some thoughts._ My assumption is that without the config file it would still wo
 	                        SQLshare password
 	  -d DATASETNAME, --datasetname=DATASETNAME
 	                        Dataset name (defaults to filename if not supplied
+
 
