@@ -6,6 +6,8 @@ This was done in Terminal in my home directory.
 <hr>
 <img src="https://www.evernote.com/shard/s10/sh/045fdd1d-4610-4591-8578-6a55c6e3f406/648e84e1adbb5f87d98ab026264f5901/deep/0/Screenshot%205/27/13%201:54%20PM.jpg" alt="Screenshot%205/27/13%201:54%20PM" width = 50% />
 <hr>
+    svn co https://subversion.assembla.com/svn/sqlshare/pythonclient
+<hr>
     ~ sr320$ svn co https://subversion.assembla.com/svn/sqlshare/pythonclient
 	Error validating server certificate for 'https://subversion.assembla.com:443':
 	 - The certificate is not issued by a trusted authority. Use the
@@ -33,7 +35,8 @@ Needed to accept the server certificate.
 	Checked out revision 822.
 	Stevens-MacBook-Air-3:~ sr320$ 
 <hr>
-    cd pythonclient
+    cd pythonclient  
+
     sudo python setup.py install
 Password required here
 <hr>
@@ -86,4 +89,3 @@ _Some thoughts._ My assumption is that without the config file it would still wo
 	                        SQLshare password
 	  -d DATASETNAME, --datasetname=DATASETNAME
 	                        Dataset name (defaults to filename if not supplied
-
