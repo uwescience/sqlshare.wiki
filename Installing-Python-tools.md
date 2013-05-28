@@ -3,6 +3,9 @@ Following instruction at
 <hr>
 This is a walk through (with a Biologist) installing the python tools to interface with SQLShare on a Mac. 
 This was done in Terminal in my home directory.
+
+**Update May 28, 2013 - See also <https://github.com/uwescience/sqlshare-pythonclient/blob/master/README.md>**
+
 <hr>
 <img src="https://www.evernote.com/shard/s10/sh/045fdd1d-4610-4591-8578-6a55c6e3f406/648e84e1adbb5f87d98ab026264f5901/deep/0/Screenshot%205/27/13%201:54%20PM.jpg" alt="Screenshot%205/27/13%201:54%20PM" width = 50% />
 <hr>
