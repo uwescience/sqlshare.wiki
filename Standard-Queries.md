@@ -1,4 +1,5 @@
 ###Join files on top of each other and add column denoting file origination 
+```
 SELECT
 1 AS fileID, *
 FROM [file 1 name]
@@ -6,7 +7,7 @@ UNION ALL
 SELECT
 2 AS fileID, *
 FROM [file 2 name]
-
+```
 Code explanation
 - "fileID" is the name of the new column.  A 1 in that column means the data in that row came from file 1, a 2 means it came from file 2.
 - The input files for this command had identical structures 
