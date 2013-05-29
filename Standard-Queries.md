@@ -1,3 +1,5 @@
+Disclaimer:
+<hr>
 ###Join files on top of each other and add column denoting file origination 
 ```
 SELECT
