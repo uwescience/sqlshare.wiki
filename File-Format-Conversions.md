@@ -1,6 +1,7 @@
 Examples of queries that will convert between standard file formats
 <hr>
 ### methratio (BSMAP) to GFF
+
 ```
 SELECT 
 chr as seqname,  
@@ -23,6 +24,7 @@ CT_Count > 9
 Explanation:
 <hr>
 ### methratio (BSMAP) to IGV
+
 ```
 SELECT 
 chr as seqname,  
