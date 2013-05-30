@@ -1,5 +1,24 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
+###Sort a file based on values in a column
+```SELECT *, ROW_NUMBER ()
+OVER (PARTITION BY [col 1] ORDER BY [col 2] DESC) AS [new col name]
+FROM [file name]
+```
+Code explanation
+- If common values are in column 1 (i.e. redundant values that you want to group together), then the PARTITION command will create groups within that column of those values.  If this is not necessary for your dataset, you can just leave this part out.
+- The data in column 2 are sorted in descending order. Since this code also has PARTITION BY, the sorting of column 2 data happens just within the groups formed within column 1.
+- AS creates a new column with the rank of values from column 2. 
+
+###Keep values that have a certain rank (see above for ranking values)
+Your input file should have a column with ranks.  This example chooses the top 3 values from your dataset (i.e. ranks 1,2, and 3).
+```
+SELECT * FROM [file name]
+WHERE [column with ranks] <=3
+```
+Code explanation 
+- takes all columns in your file that have a rank of at least 3
+
 ###Sum values across data columns
 ```
 SELECT [col 1], [col 2], [data col1]+[data col2] AS [new col name]
