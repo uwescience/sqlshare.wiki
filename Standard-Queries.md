@@ -1,5 +1,13 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
+###Sum values across data columns
+```
+SELECT [col 1], [col 2], [data col1]+[data col2] AS [new col name]
+FROM [file name]
+```
+Code explanation
+-For each entry (defined by values in columns 1 and 2), sum the data values from the 2 data columns and put them in a new column
+
 ###Choose only entries that occur once
 You may want to use this command when you are only interested in a certain value/data entry that is specific (i.e. does not occur multiple times in your dataset)
 ```
@@ -35,6 +43,21 @@ FROM [user].[table2]
 Code explanation
 - "fileID" is the name of the new column.  A 1 in that column means the data in that row came from file 1, a 2 means it came from file 2.
 - The input files for this command had identical structures 
+
+###From files joined on top of each other (see above) create file with data in columns
+This command will create a new file that has 1 column of identifiers (or row names) and then 2 columns of data from the 2 files that were originally joined (so that each file's data has its own column).
+```
+SELECT [col 1], [col 2],
+SUM (CASE WHEN fileID=1 then [data column] else 0 end)
+AS data1,
+SUM (CASE WHEN fileID=2 then [data column] else 0 end)
+AS data2
+FROM [file name]
+GROUP BY [col 1], [col 2]
+```
+Code explanation
+-For each entry in columns 1 and 2 (which identify the data), 2 new columns will be created: data1 and data2
+-data1 and data2 are sourced from the data column in the original file.  The values are only filled into the new data1 and data2 columns if there is data in the original data column for that entry.  Data is entered into the new data columns based on the original file's value in the fileID column, i.e. if there is a 1 in the fileID column then the data column value will go in the new data1 column.
 
 <hr>
 ###Rename columns in a table
