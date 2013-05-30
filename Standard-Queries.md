@@ -6,7 +6,7 @@ SELECT [col 1], [col 2], [data col1]+[data col2] AS [new col name]
 FROM [file name]
 ```
 Code explanation
--For each entry (defined by values in columns 1 and 2), sum the data values from the 2 data columns and put them in a new column
+- For each entry (defined by values in columns 1 and 2), sum the data values from the 2 data columns and put them in a new column
 
 ###Choose only entries that occur once
 You may want to use this command when you are only interested in a certain value/data entry that is specific (i.e. does not occur multiple times in your dataset)
@@ -18,9 +18,9 @@ GROUP BY [col of interest]
 HAVING COUNT (*) = 1)
 ```
 Code explanation
--The subquery, within parentheses, chooses only those values in your column of interest that occur one time.
--The main query makes those values that occur one time into a new file.
--Instead of = 1 you could also use < 2
+- The subquery, within parentheses, chooses only those values in your column of interest that occur one time.
+- The main query makes those values that occur one time into a new file.
+- Instead of = 1 you could also use < 2
 
 ###Keep only unique entries in a file
 ```
@@ -28,7 +28,7 @@ SELECT DISTINCT [col 1 name], [col 2 name]
 FROM [file name]
 ```
 Code explanation
--The new file will only have unique combinations of values in columns 1 and 2 (redundancies will be removed)
+- The new file will only have unique combinations of values in columns 1 and 2 (redundancies will be removed)
 
 ###Join files on top of each other and add column denoting file origination 
 ```
@@ -56,8 +56,8 @@ FROM [file name]
 GROUP BY [col 1], [col 2]
 ```
 Code explanation
--For each entry in columns 1 and 2 (which identify the data), 2 new columns will be created: data1 and data2
--data1 and data2 are sourced from the data column in the original file.  The values are only filled into the new data1 and data2 columns if there is data in the original data column for that entry.  Data is entered into the new data columns based on the original file's value in the fileID column, i.e. if there is a 1 in the fileID column then the data column value will go in the new data1 column.
+- For each entry in columns 1 and 2 (which identify the data), 2 new columns will be created: data1 and data2
+- data1 and data2 are sourced from the data column in the original file.  The values are only filled into the new data1 and data2 columns if there is data in the original data column for that entry.  Data is entered into the new data columns based on the original file's value in the fileID column, i.e. if there is a 1 in the fileID column then the data column value will go in the new data1 column.
 
 <hr>
 ###Rename columns in a table
