@@ -1,14 +1,14 @@
-Disclaimer:
+Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
 ###Join files on top of each other and add column denoting file origination 
 ```
 SELECT
 1 AS fileID, *
-FROM [file 1 name]
+FROM [user].[table1]
 UNION ALL
 SELECT
 2 AS fileID, *
-FROM [file 2 name]
+FROM [user].[table2]
 ```
 Code explanation
 - "fileID" is the name of the new column.  A 1 in that column means the data in that row came from file 1, a 2 means it came from file 2.
@@ -23,8 +23,10 @@ Code explanation
 
 Example:
 
-    SELECT [table1].column1 AS newcolumnname1,   [table1].column2 AS newcolumnname2
-    FROM [table1]
+    SELECT 
+    column1 AS newcolumnname1,   
+    column2 AS newcolumnname2
+    FROM [user].[table1]
 Code explanation:
 
 _SELECT_ -- Standard SQL to identify the source information you want to work with.
@@ -46,7 +48,7 @@ Practical application of the "as" function:
 Example:
 
     SELECT GeneCGS+CDS_CGs AS Total_CGs
-    FROM Stats_mRNA_CGs
+    FROM [sr320@washington.edu].[Stats_mRNA_CGs]
  
 Code explanation:
 
@@ -56,7 +58,7 @@ This adds, mathematically, the numerical content of two columns (GeneCGS and CDS
 ###Count the number of terms in a column
 
     SELECT column_name, COUNT(column_name)
-    FROM your_table_name
+    FROM [user].[table_]
     GROUP BY column_name
 Code explanation:
 
