@@ -1,5 +1,27 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
+###Choose only entries that occur once
+You may want to use this command when you are only interested in a certain value/data entry that is specific (i.e. does not occur multiple times in your dataset)
+```
+SELECT * FROM [file name] WHERE [col of interest from file] IN
+(SELECT [col of interest]
+FROM [file name]
+GROUP BY [col of interest]
+HAVING COUNT (*) = 1)
+```
+Code explanation
+-The subquery, within parentheses, chooses only those values in your column of interest that occur one time.
+-The main query makes those values that occur one time into a new file.
+-Instead of = 1 you could also use < 2
+
+###Keep only unique entries in a file
+```
+SELECT DISTINCT [col 1 name], [col 2 name]
+FROM [file name]
+```
+Code explanation
+-The new file will only have unique combinations of values in columns 1 and 2 (redundancies will be removed)
+
 ###Join files on top of each other and add column denoting file origination 
 ```
 SELECT
