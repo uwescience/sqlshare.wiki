@@ -90,16 +90,14 @@ Example:
     SELECT 
     column1 AS newcolumnname1,   
     column2 AS newcolumnname2
-    FROM [user].[table1]
+    FROM [table1]
 Code explanation:
 
 _SELECT_ -- Standard SQL to identify the source information you want to work with.
 
-_[table1]_ -- This is the name of your source table.
-
 _.column1_ -- Specifies which column in [table1] to act upon. Note: This is the actual name of the column (e.g. if the column was named "SeqID", you'd have .SeqID; not .column1)
 
-_as_ -- Instructs SQL to rename specified column from [table1]
+_AS_ -- Instructs SQL to rename specified column from [table1]
 
 _newcolumnname1_ -- Assigns your desired name to the column.
 
@@ -107,8 +105,10 @@ _,_ -- Allows you to separate multiple commands. Can be used extensively to allo
 
 _FROM_ -- Standard SQL to identify location of source data.
 
+_[table1]_ -- This is the name of your source table.
+
 <br>
-Practical application of the "as" function:
+Practical application of the "AS" function:
 Example:
 
     SELECT GeneCGS+CDS_CGs AS Total_CGs
