@@ -88,18 +88,19 @@ Code explanation
 Example:
 
     SELECT 
-    column1 AS newcolumnname1,   
-    column2 AS newcolumnname2
+    [column1] AS [newcolumnname1],   
+    [column2] AS [newcolumnname2]
     FROM [table1]
+
 Code explanation:
 
 _SELECT_ -- Standard SQL to identify the source information you want to work with.
 
-_.column1_ -- Specifies which column in [table1] to act upon. Note: This is the actual name of the column (e.g. if the column was named "SeqID", you'd have .SeqID; not .column1)
+_[column1]_ -- Specifies which column in [table1] to act upon. Note: This is the actual name of the column (e.g. if the column was named "SeqID", you'd have SeqID; not column1)
 
 _AS_ -- Instructs SQL to rename specified column from [table1]
 
-_newcolumnname1_ -- Assigns your desired name to the column.
+_[newcolumnname1]_ -- Assigns your desired name to the column.
 
 _,_ -- Allows you to separate multiple commands. Can be used extensively to allow for multiple commands in a single line. In this example, it is used to rename two columns in [table1].
 
@@ -121,16 +122,16 @@ This adds, mathematically, the numerical content of two columns (GeneCGS and CDS
 
 ###Count the number of terms in a column
 
-    SELECT column_name, COUNT(column_name)
-    FROM [user].[table_]
-    GROUP BY column_name
+    SELECT [column_name], COUNT([column_name])
+    FROM [user].[table]
+    GROUP BY [column_name]
 Code explanation:
 
 _SELECT_ -- Standard SQL to identify the source information you want to work with.
 
-_column_name_ -- Name of the column with the terms in it that you would like to count.
+_[column_name]_ -- Name of the column with the terms in it that you would like to count.
 
-_count(column_name)_ -- For our purposes, this will count the number of same terms in the specified column. However, the function is actually counting the number of rows in the table that contain the same terms in the specified column.
+_COUNT([column_name])_ -- For our purposes, this will count the number of same terms in the specified column. However, the function is actually counting the number of rows in the table that contain the same terms in the specified column.
 
 _FROM_ -- Standard SQL to identify location source of data.
 
@@ -140,9 +141,37 @@ _GROUP BY_ -- Groups the data by the terms in the specified column.
 ###Conventional Joining of tables
 (Keeping everything in first table)
 
-    SELECT * FROM [sr320@washington.edu].[table_QPX_Experiment_UniqueReads_simple.txt]
-    LEFT JOIN [sr320@washington.edu].[QPX_CLC_experiment_Kal_tab.txt]
-    ON [sr320@washington.edu].[table_QPX_Experiment_UniqueReads_simple.txt]."Feature ID"=[sr320@washington.edu].[QPX_CLC_experiment_Kal_tab.txt]."Feature ID"
+    SELECT * 
+    FROM [table1]
+    LEFT JOIN [table2]
+    ON [table1].[column_of_interest]=[table2].[column_of_interest]
+
+Code explanation:
+
+_SELECT_ -- Standard SQL to identify the source information you want to work with.
+
+_*_ -- Asterisk represents all columns in [table1].  User could replace asterisk with specific columns in [table1], if desired.  Separate specific columns with a comma.
+
+_FROM_ -- Standard SQL to identify location source of data.
+
+_[table1]_ -- Data table containing values to be matched to.
+
+_LEFT JOIN_ -- Specifies SQLShare to keep all rows in [table2] that match those specified in [table1].
+
+_[table2]_ --  Data table containing values to match from.
+
+_ON_ -- Required as part of the LEFT JOIN command
+
+_[table1].[column_of_interest]=[table2].[column_of_interest]_ -- Identifies which column in each table contains the appropriate data to be joined together
+
+
+NOTE:  The code above can be simplified using the WHERE command.  This command can be a bit more intuitive than the LEFT JOIN.  Here's the same query as above, rewritten using the WHERE command instead of LEFT JOIN:
+
+    SELECT * 
+    FROM [table1]
+    WHERE [table1].[column_of_interest]=[table2].[column_of_interest]
+
+
  <hr>
 ###Removing Duplicates Records
 	
