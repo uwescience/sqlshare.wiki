@@ -41,7 +41,7 @@ Code explanation
 - The main query makes those values that occur one time into a new file.
 - Instead of = 1 you could also use < 2
 
-###Keep only unique entries in a file
+###Keep only unique entries in a file (i.e. Remove duplicate entries)
 ```
 SELECT DISTINCT [col 1 name], [col 2 name]
 FROM [file name]
@@ -173,26 +173,24 @@ NOTE:  The code above can be simplified using the WHERE command.  This command c
 
 
  <hr>
-###Removing Duplicates Records
-	
-	SELECT distinct -- returns only distinct values
-    seqname,
-    Rel_CpG_pos,
-    methratio,
-    GOSlim_bin 
-    FROM [sr320@washington.edu].[table_BiGill_Gene_Methratio_VD_rmdup.csv]
-    Where aspect = 'P'
-    
+
  <hr>
 ###Counting Records
-	Select Count (*) from
-    (SELECT 
-    seqname,
-    Rel_CpG_pos,
-    methratio,
-    GOSlim_bin 
-    FROM [sr320@washington.edu].[table_BiGill_Gene_Methratio_VD_rmdup.csv]
-    ) foo  -- note needs alias
+    SELECT COUNT (*)
+    FROM
+    (
+    SELECT 
+    [column1],
+    [column2],
+    FROM [table1]
+    ) alias  -- note: needs alias
+
+Code explanation:
+
+_SELECT_ -- Standard SQL to identify the source information you want to work with.
+_COUNT (*)_ -- Specifies which columns to count.  Asterisk means "all columns"
+_FROM_ -- Specifies the table containing the source information.  In this example, we will be pulling the data from a subquery, which is what is contained in the parentheses.  The subquery specifies which columns to select from [table1].  Using a single asterisk in place of specific column names will specify all columns.  
+_alias_ -- The subquery requires an alias in order for the outside SELECT statement to execute properly.  The alias can be any alphabet character(s).  In this example, we used the literal word "alias" as the alias.  However, we could have also used "x", or "pizza", or "b" instead of the word "alias".
 <hr>
 
 ###Operate depending on column value
