@@ -1,12 +1,19 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
 ### Reorder columns in an existing table
+- Use the "Edit dataset" button in SQLShare
     SELECT
-    [column4],
-    [column2],
-    [column1],
-    [column3]
-    FROM [table]
+    [column_name4],
+    [column_name2],
+    [column_name1],
+    [column_name3]
+    FROM 
+    [table]
+
+After running this query in SQLShare, press the "Update dataset" button beneath the Dataset Preview window.
+
+Code explanation:
+The order that you write out the columns determines their order in the result of the query. 
 
 
 
