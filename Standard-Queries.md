@@ -1,5 +1,16 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
+### Reorder columns in an existing table
+    SELECT
+    [column4],
+    [column2],
+    [column1],
+    [column3]
+    FROM [table]
+
+
+
+<hr>
 ###Sort a file based on values in a column
     SELECT *, ROW_NUMBER ()
     OVER (PARTITION BY [col 1] ORDER BY [col 2] DESC) AS [new col name]
