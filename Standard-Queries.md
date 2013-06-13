@@ -210,7 +210,7 @@ _FROM_ -- Specifies the table containing the source information.  In this exampl
 _alias_ -- The subquery requires an alias in order for the outside SELECT statement to execute properly.  The alias can be any alphabet character(s).  In this example, we used the literal word "alias" as the alias.  However, we could have also used "x", or "pizza", or "b" instead of the word "alias".
 <hr>
 
-###Operate depending on column value
+###Operate depending on column value (case when)
     SELECT
     cd.Column9 as seqname,  
     cd.Column2 as source,  
@@ -224,4 +224,12 @@ _alias_ -- The subquery requires an alias in order for the outside SELECT statem
      
     FROM 
     [sr320@washington.edu].[CDS GFF with Gene start and stop] cd
+<hr>
+###Operate depending on column value (case when) >2 values
+    SELECT CAS001, 
+    CASE WHEN CAS001=2 THEN NM, 
+    WHEN CAS001=1 THEN M, 
+    WHEN CAS001=0 THEN U END
+    AS CAS001MethStat
+    FROM [emmats@washington.edu].[summed presence absence fragment peaks]
    
