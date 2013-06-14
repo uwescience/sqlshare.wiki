@@ -227,9 +227,9 @@ _alias_ -- The subquery requires an alias in order for the outside SELECT statem
 <hr>
 ###Operate depending on column value (case when) >2 values
     SELECT CAS001, 
-    CASE WHEN CAS001=2 THEN NM, 
-    WHEN CAS001=1 THEN M, 
-    WHEN CAS001=0 THEN U END
+    CASE WHEN CAS001=2 THEN 'NM'
+         WHEN CAS001=1 THEN 'M'
+         WHEN CAS001=0 THEN 'U' END
     AS CAS001MethStat
     FROM [emmats@washington.edu].[summed presence absence fragment peaks]
-   
+​   
