@@ -232,7 +232,7 @@ _alias_ -- The subquery requires an alias in order for the outside SELECT statem
 SELECT CAS001,
 CASE WHEN CAS001=2 THEN 'NM'
      WHEN CAS001=1 THEN 'M'
-     WHEN CAS001=0 THEN 'U' END
+     ELSE 'U' END
 AS CAS001MethStat
 FROM [emmats@washington.edu].[summed presence absence fragment peaks]
 ```
