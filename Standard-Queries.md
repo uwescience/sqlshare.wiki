@@ -1,13 +1,15 @@
 Below are examples of some standard queries. In some examples datasets are actual datasets in SQLShare, and in other cases the code reflects a generic example. In the latter instances `[user].[table_]` is used to indicate a particular dataset.
 <hr>
 ### Reorder columns in an existing table (Use the "Edit dataset" button in SQLShare)
-    SELECT
-    [column_name4],
-    [column_name2],
-    [column_name1],
-    [column_name3]
-    FROM 
-    [table]
+```sql
+SELECT
+[column_name4],
+[column_name2],
+[column_name1],
+[column_name3]
+FROM 
+[table]
+```
 
 After running this query in SQLShare, press the "Update dataset" button beneath the Dataset Preview window.
 
@@ -226,10 +228,12 @@ _alias_ -- The subquery requires an alias in order for the outside SELECT statem
     [sr320@washington.edu].[CDS GFF with Gene start and stop] cd
 <hr>
 ###Operate depending on column value (case when) >2 values
-    SELECT CAS001, 
-    CASE WHEN CAS001=2 THEN 'NM'
-         WHEN CAS001=1 THEN 'M'
-         WHEN CAS001=0 THEN 'U' END
-    AS CAS001MethStat
-    FROM [emmats@washington.edu].[summed presence absence fragment peaks]
-​   
+```sql
+SELECT CAS001,
+CASE WHEN CAS001=2 THEN 'NM'
+     WHEN CAS001=1 THEN 'M'
+     WHEN CAS001=0 THEN 'U' END
+AS CAS001MethStat
+FROM [emmats@washington.edu].[summed presence absence fragment peaks]
+```
+
