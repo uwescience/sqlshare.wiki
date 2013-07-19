@@ -23,7 +23,7 @@ Select * from
 left join
 [sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
 on oshv.ID = des.CGI_ID
-```    
+```  
 
 <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%2540washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV&q=>
   ​
