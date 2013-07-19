@@ -19,13 +19,31 @@ SCREENSHOT
 
 ```sql
 Select * from
- [sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
-  left join
-  [sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
- on oshv.ID = des.CGI_ID
-```  
+[sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
+left join
+[sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
+on oshv.ID = des.CGI_ID
+```    
 
 <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%2540washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV&q=>
   ​
 ---
-### Identifying Expressed Genes Enriched in the Dataset
+
+### Identifying Expressed Genes Enriched in the Dataset   
+
+
+```sql
+Select * from
+[sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
+left join
+[sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
+on oshv.ID = des.CGI_ID
+  
+​where UniqueReads >=10​
+```
+
+<https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV%20UR10>
+
+---
+Download file. Corresponding non-redundant SPIDs @
+<http://eagle.fish.washington.edu/cnidarian/OsHV_larvae_RNAseq_UR10.txt>
