@@ -17,13 +17,13 @@ SCREENSHOT
 ### Join with [qDOD Cgigas Gene Descriptions (Swiss-prot)](https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/qDOD%20Cgigas%20Gene%20Descriptions%20(Swiss-prot)
 
 
-```sql
-Select * from
-[sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
-left join
-[sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
-on oshv.ID = des.CGI_ID
-```  
+
+    Select * from
+    [sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
+    left join
+    [sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
+    on oshv.ID = des.CGI_ID
+ 
 
 <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%2540washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV&q=>
   ​
