@@ -2,10 +2,30 @@ This workflow will take focus on taking a simple SQLShare table that has gene ID
 
 ---
 
-Initial Data Table: Oyster larvae RNA-seq - OsHV exposure
+### Initial Data Table: Oyster larvae RNA-seq - OsHV exposure
+
+
+SCREENSHOT   
 
 <img src="https://www.evernote.com/shard/s10/sh/00190b6c-beab-49f1-b22d-d5fc0f934e06/c1e5e385321f7eec2252112f8e9d0eba/deep/0/SQLShare%20-%20View%20Query.png" alt="SQLShare%20-%20View%20Query" />
 
 ---
 
 <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/solid0078_20091105_RobertsLab_GE_F3%20trimmed%20RNA-Seq.txt>
+
+---
+### Join with [qDOD Cgigas Gene Descriptions (Swiss-prot)](https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/qDOD%20Cgigas%20Gene%20Descriptions%20(Swiss-prot)
+
+
+```sql
+Select * from
+ [sr320@washington.edu].[solid0078_20091105_RobertsLab_GE_F3 trimmed RNA-Seq.txt]oshv
+  left join
+  [sr320@washington.edu].[qDOD Cgigas Gene Descriptions (Swiss-prot)]des
+ on oshv.ID = des.CGI_ID
+```  
+
+<https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%2540washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV&q=>
+  ​
+---
+### Identifying Expressed Genes Enriched in the Dataset
