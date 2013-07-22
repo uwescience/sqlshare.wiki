@@ -50,3 +50,12 @@ Download file. Corresponding non-redundant SPIDs @
 
 ---
 ### Joining with GO information
+Joining <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/Cgigas%20Larvae%20RNA-Seq%20OsHV%20UR10> with <https://sqlshare.escience.washington.edu/sqlshare#s=query/sr320%40washington.edu/qDOD_Cgigas_GO_GOslim_DISTINCT>   
+
+    SELECT * 
+    FROM [sr320@washington.edu].[Cgigas Larvae RNA-Seq OsHV UR10]ur
+    left join
+    [sr320@washington.edu].[qDOD_Cgigas_GO_GOslim_DISTINCT]ds
+    on
+    ur.ID = ds.CGI_ID
+​
