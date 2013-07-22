@@ -47,3 +47,6 @@ on oshv.ID = des.CGI_ID
 ---
 Download file. Corresponding non-redundant SPIDs @
 <http://eagle.fish.washington.edu/cnidarian/OsHV_larvae_RNAseq_UR10.txt>
+
+---
+### Joining with GO information
