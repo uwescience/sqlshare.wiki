@@ -65,8 +65,6 @@ and
 ```
 --
 
-downloaded files as .csv..
+Python client formatted    
 
-screenshot of an example file
-
-![ss](https://www.evernote.com/shard/s74/sh/051a489f-2851-4320-a613-ee1402417b30/ef6a40b2af6e77ae6c03fa0dda46b527/res/ef950e69-87f7-4f3a-812d-962cdbcadb32/gill_methylkit.txt-1.jpg?resizeSmall&width=832)
+`python /Users/sr320/sqlshare-pythonclient/tools/fetchdata.py -s "SELECT chr as chr, pos as start, '+' as strand, cast (CT_count as float) as CT_count, cast (C_count as float) as C_count, cast (C_count as float) / cast (CT_count as float) as freqC FROM [sr320@washington.edu].[BiGo_lar_T1D3] where context like '__CG_' and CT_Count >= 5 and ratio <> 'NA'" -o /Volumes/web/cnidarian/BiGo_lar_T1D3_methylkit_input.csv`
