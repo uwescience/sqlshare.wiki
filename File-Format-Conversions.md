@@ -76,66 +76,9 @@ step2
   CT_count as CT_count,
  C_count as C_count,
   C_count/CT_count as freqC
-FROM [mgavery@washington.edu].[test]
-```
-step3
-```
-SELECT 
-  chr as chr,
-  start as start,
-  strand as strand,
-  CT_count as CT_count,
-  freqC as freqC,
-    1-freqC as freqT
-FROM [mgavery@washington.edu].[test2]
+FROM [mgavery@washington.edu].[table]
 ```
 --
-name of step3 table: [mgavery@washington.edu].[BiGill_v9_A_MethylKit]
-
-here is workflow for gonad:
-step1
-
-```
-SELECT 
-  chr as chr,
-  pos as start,
-  '+' as strand,
-  cast (CT_count as float) as CT_count,
-  cast (C_count as float) as C_count
-FROM [sr320@washington.edu].[BiGO_betty_plain_methratio_v1.txt]
-  where 
-context like '__CG_'
-and
-  CT_Count >= 5 
-and 
-  ratio <> 'NA'
-```
-step2
-
-```
-SELECT 
-  chr as chr,
-  start as start,
-  strand as strand,
-  CT_count as CT_count,
- C_count as C_count,
-  C_count/CT_count as freqC
-FROM [mgavery@washington.edu].[test_GO]
-```
-step3
-
-```
- SELECT 
-  chr as chr,
-  start as start,
-  strand as strand,
-  CT_count as CT_count,
-  freqC as freqC,
-    1-freqC as freqT
-    FROM [mgavery@washington.edu].[test2_GO]
-```
-
-name of step3 table: [mgavery@washington.edu].[MethylKit_BiGO]
 
 downloaded files as .csv..
 
