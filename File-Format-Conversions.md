@@ -45,7 +45,6 @@ Explanation:
 
 ###Methratio outputs to format needed for methylKit in SQLShare
 
-step1  
 
 ```
 SELECT 
@@ -53,27 +52,16 @@ SELECT
   pos as start,
   '+' as strand,
   cast (CT_count as float) as CT_count,
-  cast (C_count as float) as C_count
+  cast (C_count as float) as C_count,
+  cast (C_count as float) / cast (CT_count as float) as freqC
+  
 FROM [sr320@washington.edu].[BiGill_methratio_v9_A.txt]
   where 
 context like '__CG_'
 and
   CT_Count >= 5 
 and 
-  ratio <> 'NA'
-```
-step2
-
-```
-  SELECT 
-  chr as chr,
-  start as start,
-  strand as strand,
-  CT_count as CT_count,
- C_count as C_count,
-  C_count/CT_count as freqC
-FROM [mgavery@washington.edu].[table]
-```
+  ratio <> 'NA'​
 --
 
 downloaded files as .csv..
