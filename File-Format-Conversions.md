@@ -45,13 +45,9 @@ Explanation:
 
 ###Methratio outputs to format needed for methylKit in SQLShare
 
-starting file for Gill: BiGill_methratio_v9_A
-starting file for Gonad: BiGO_betty_plain_methratio_v1
+step1  
 
-Used 3 steps in SQLshare - 
-here is workflow for gill:
 ```
-step1
 SELECT 
   chr as chr,
   pos as start,
