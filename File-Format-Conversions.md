@@ -70,3 +70,25 @@ Python client formatted
 ```
 python /Users/sr320/sqlshare-pythonclient/tools/fetchdata.py -s "SELECT chr as chr, pos as start, '+' as strand, cast (CT_count as float) as CT_count, cast (C_count as float) as C_count, cast (C_count as float) / cast (CT_count as float) as freqC, 1 - (cast (C_count as float) / cast (CT_count as float)) as freqT FROM [sr320@washington.edu].[BiGo_lar_T1D3] where context like '__CG_' and CT_Count >= 5 and ratio <> 'NA'" -o /Volumes/web/cnidarian/BiGo_lar_T1D3_methylkit_input.csv
 ```
+
+###Hack for later join
+
+```
+SELECT 
+  chr + '_' + (cast (pos as varchar)) as chr_start,
+  chr as chr,
+  pos as start,
+  '+' as strand,
+  cast (CT_count as float) as CT_count,
+  cast (C_count as float) as C_count,
+  cast (C_count as float) / cast (CT_count as float) as freqC,
+  1 - (cast (C_count as float) / cast (CT_count as float)) as freqT
+  
+FROM [sr320@washington.edu].[BiGo_lar_M1]
+  where 
+context like '__CG_'
+and
+  CT_Count >= 5 
+and 
+  ratio <> 'NA'​​​​​
+```
