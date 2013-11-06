@@ -15,3 +15,4 @@ Welcome to the sqlshare wiki!
 * [Workflow: Transfer Coordinates from Genome to Transcriptome] (https://github.com/uwescience/sqlshare/wiki/Workflow:-Transfer-Coordinates-from-Genome-to-Transcriptome)
 * [Workflow: Calculating gene specific methylation] (https://github.com/uwescience/sqlshare/wiki/Workflow:-Calculating-gene-specific-methylation)
 * [Genomics Example: Counting Reads for each Region] (https://github.com/uwescience/sqlshare/wiki/Read-Counting-Experiment)
+* [Interolog Queries in SQL]
