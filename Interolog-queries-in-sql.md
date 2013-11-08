@@ -1,3 +1,4 @@
+
 Biology researchers are interested in patterns of protein interactions.  These [protein interaction networks](http://en.wikipedia.org/wiki/Protein–protein_interaction) are fundamental to many cellular processes, including DNA replication, transcription, and signaling.  Unfortunately, our knowledge of protein/protein interactions is incomplete.  Studying interactions is difficult and time-consuming.  There are [dozens of techniques](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC239356/pdf/590094.pdf), with different tradeoffs in terms of cost, applicability, and accuracy
 
 <img src="http://upload.wikimedia.org/wikipedia/commons/thumb/5/56/1dfj_RNAseInhibitor-RNAse_complex.jpg/227px-1dfj_RNAseInhibitor-RNAse_complex.jpg" style="float:right">
@@ -23,12 +24,7 @@ After ingesting this data, we have two tables.  These are viewable as public dat
 
 Our first step is to perform some basic sanity checks of the data.  Recall that an ortholog is defined as pairs of proteins in different species that are descendent from a common ancestor.  It follows that their should be at most a single member of an orthology group per species.  We can verify this property using a [simple aggregation query](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/MouseOrthologyGroupSize) in SQL.  In this case, we focus on mice proteins (whose scientific name is Mus musculus).
 
-```
-SELECT oma_group, count(*)
-  FROM [ajw123@washington.edu].[proteins.csv]
-  WHERE species LIKE 'Mus musculus%'
-  GROUP BY oma_group;
-​```
+
 
 SQL makes it easy to express other forms of analyses.  For example, this query [tells us](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/OrthologyGroupSize) that the average orthology group size is 7.
 
