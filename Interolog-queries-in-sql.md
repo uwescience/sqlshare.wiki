@@ -2,9 +2,9 @@ Biology researchers are interested in patterns of protein interactions.  These [
 
 <img src="http://upload.wikimedia.org/wikipedia/commons/thumb/5/56/1dfj_RNAseInhibitor-RNAse_complex.jpg/227px-1dfj_RNAseInhibitor-RNAse_complex.jpg" style="float:right">
 
-One way to enhance our knowledge of protein interaction networks is to generalize knowledge across species.  Given information about protein interactions in species A, can we use this knowledge to make inferences about species B? The answer turns out to be yes.  We leverage the concept of a biological [ortholog](http://en.wikipedia.org/wiki/Ortholog#Orthology), which are proteins in different species that descended from a common ancestor.  An useful property of orthologs is that they behave in similar ways in both species -- this is called [annotation transfer](http://genome.cshlp.org/content/14/6/1107.full.pdf+html). Suppose we have a _pair_ of orthologs from two species A and B.  Suppose the proteins from species A demonstrate an interaction.  By virtue of annotation transfer, we expect the proteins in species B to demonstrate a similar interaction.
+One way to enhance our knowledge of protein interaction networks is to generalize knowledge across species.  Given information about protein interactions in species A, can we use this knowledge to make inferences about species B? The answer turns out to be yes.  We leverage the concept of a biological [ortholog](http://en.wikipedia.org/wiki/Ortholog#Orthology), which are proteins in different species that descended from a common ancestor.  A useful property of orthologs is that they behave in similar ways in both species -- this is called [annotation transfer](http://genome.cshlp.org/content/14/6/1107.full.pdf+html). Suppose we have a _pair_ of orthologs from two species A and B.  Suppose the proteins from species A demonstrate an interaction.  By virtue of annotation transfer, we expect the proteins in species B to demonstrate a similar interaction.
 
-This basic intuition is captured in the concept of [interologs](http://en.wikipedia.org/wiki/Interolog).  An interolog is a pair of orthology pairs that preserve a protein/protein interaction.  An interolog can be visualized as a square.  The nodes represent proteins.  The horizontal edges represent protein/protein interactions, and the vertical edges represent orthology relationships.  The figure below depicts an interolog relationship between proteins in yeast and worm.
+This basic intuition is captured by the concept of [interologs](http://en.wikipedia.org/wiki/Interolog).  An interolog is a pair of orthology pairs that preserve a protein/protein interaction.  An interolog can be visualized as a square.  The nodes represent proteins; the horizontal edges represent protein/protein interactions; and the vertical edges represent orthology relationships.  The figure below depicts an interolog relationship between proteins in yeast and worm.
 
 ![](https://gist.github.com/7andrew7/7373722/raw/59e7fc89a40d2662989e97754edfd41a2721cc68/interolog-figure.png)
 
@@ -52,7 +52,7 @@ SELECT m1.uniprot_accession, m2.uniprot_accession
     SELECT * FROM MouseInteractions mi WHERE mi.id1=m1.uniprot_accession AND mi.id2=m2.uniprot_accession);
 ```
 
-A related query is to find _missing orthologs_.  For each pair of interacting proteins in species A, find instances where we only have a single ortholog in species B.  This implies the existence of a missing orthologous protein in species B.  See the [query and results](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/MissingOrthologs&q=).
+A related query is to find _missing orthologs_.  For each pair of interacting proteins in species A, we want to find instances where we only have a single ortholog in species B.  This implies the existence of a missing orthologous protein in species B.  See the [query and results](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/MissingOrthologs&q=).
 
 ```sql
 SELECT m1.uniprot_accession, hi.group2
