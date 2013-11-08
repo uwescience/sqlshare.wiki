@@ -39,7 +39,7 @@ SELECT AVG(GroupCount.count) FROM (
     GROUP BY oma_group) GroupCount;​
 ```
 
-A more advanced query involves searching for missing or misclassified edges in the interolog graph.  Recall that orthology relationships often imply interaction relationships.  One query of interest is to identify _missing edges_ in the interaction graph.  This is, we want to find cases where a pair of proteins interact in species A, but the orthologous proteins in species B do not interact.  This [SQL query](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/MissingMouseInteractions) returns all such interactions between mice and humans:
+A more advanced query involves searching for missing or misclassified edges in the interolog graph. One query of interest is to identify _missing protein interactions_.  This is, we want to find cases where a pair of proteins interact in species A, but the orthologous proteins in species B do not interact.  This [SQL query](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/MissingMouseInteractions) returns all such interactions between mice and humans:
 
 ```sql
 SELECT m1.uniprot_accession, m2.uniprot_accession
@@ -50,4 +50,17 @@ SELECT m1.uniprot_accession, m2.uniprot_accession
   AND m1.species LIKE 'Mus musculus%' AND m2.species=m1.species
   AND NOT EXISTS (
     SELECT * FROM MouseInteractions mi WHERE mi.id1=m1.uniprot_accession AND mi.id2=m2.uniprot_accession);
+```
+
+A related query is to find _missing orthologs_.  For each pair of interacting proteins in species A, find instances where we only have a single ortholog in species B.  This implies the existence of a missing orthologous protein in species B.  See the [query and results](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/MissingOrthologs&q=).
+
+```sql
+SELECT m1.uniprot_accession, hi.group2
+  FROM [ajw123@washington.edu].[HumanInteractions] hi,
+  [ajw123@washington.edu].[proteins.csv] m1
+  WHERE hi.group1=m1.oma_group
+  AND m1.species LIKE 'Mus musculus%'
+  AND NOT EXISTS (
+    SELECT * FROM [ajw123@washington.edu].[MouseInteractions] mi
+    WHERE mi.id1=m1.uniprot_accession AND mi.group2=hi.group2);
 ```
