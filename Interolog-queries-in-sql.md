@@ -1,8 +1,8 @@
-
 Researchers in biology and bioinformatics are interested in patterns of protein interactions.  These _protein interaction networks_ are fundamental to many cellular processes, including DNA replication, transcription, and signaling.  Unfortunately, our knowledge of protein/protein interactions is incomplete.  Studying protein interactions is difficult and time-consuming.  There are [dozens of techniques](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC239356/pdf/590094.pdf), with different tradeoffs in terms of cost, applicability, and accuracy.
 
 One way to enhance our knowledge of protein interaction networks is to generalize knowledge across species.  Given information about protein interactions in species A, can we use this knowledge to make inferences about species B? The answer turns out to be yes, using the concept of [orthologs](http://en.wikipedia.org/wiki/Ortholog#Orthology), which are proteins in different species that descended from a common ancestor.  An useful property of orthologs is that they tend to preserve various aspects of protein behavior, including protein interactions.  Suppose we have a _pair_ of orthologs from two species A and B.  Suppose the proteins from species A demonstrate an interaction.  We would expect the proteins in species B to demonstrate a similar interaction.
 
-This basic intuition is captured in the concept of an [interologs](http://en.wikipedia.org/wiki/Interolog).  An interolog is a pair of orthology pairs that preserve a protein/protein interaction.  An interolog can be visualized as a basic square.  The nodes represent proteins.  The horizontal edges represent protein/protein interactions, and the vertical edges represent orthology relationships.
+This basic intuition is captured in the concept of an [interologs](http://en.wikipedia.org/wiki/Interolog).  An interolog is a pair of orthology pairs that preserve a protein/protein interaction.  An interolog can be visualized as a basic square.  The nodes represent proteins.  The horizontal edges represent protein/protein interactions, and the vertical edges represent orthology relationships.  The figure below depicts an interolog relationship between proteins in yeast and worm.
 
-http://interolog.gersteinlab.org
+![](https://gist.github.com/7andrew7/7373722/raw/59e7fc89a40d2662989e97754edfd41a2721cc68/interolog-figure.png)
+
