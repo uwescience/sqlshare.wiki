@@ -34,9 +34,20 @@ SQL makes it easy to express other forms of analyses.  For example, this query [
 
 ```sql
 SELECT AVG(GroupCount.count) FROM (
-SELECT oma_group, count=count(*)
-  FROM [ajw123@washington.edu].[proteins.csv]
-  GROUP BY oma_group) GroupCount;​
+  SELECT oma_group, count=count(*)
+    FROM [ajw123@washington.edu].[proteins.csv]
+    GROUP BY oma_group) GroupCount;​
 ```
 
-OK
+A more advanced query involves searching for missing or misclassified edges in the interolog graph.  Recall that orthology relationships often imply interaction relationships.  It is interesting to find cases where this relationship does not hold.  This is, we want to find cases where a pair of proteins interact in species A, but the orthologous proteins in species B do not interact.  This [SQL query](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/MissingMouseInteractions) returns all such interactions between mice and humans:
+
+```sql
+SELECT m1.uniprot_accession, m2.uniprot_accession
+  FROM [ajw123@washington.edu].[HumanInteractions] hi,
+  [ajw123@washington.edu].[proteins.csv] m1,
+  [ajw123@washington.edu].[proteins.csv] m2
+  WHERE hi.group1=m1.oma_group AND hi.group2=m2.oma_group 
+  AND m1.species LIKE 'Mus musculus%' AND m2.species=m1.species AND m1.uniprot_accession<>m2.uniprot_accession
+  AND NOT EXISTS (
+    SELECT * FROM MouseInteractions mi WHERE mi.id1=m1.uniprot_accession AND mi.id2=m2.uniprot_accession);
+```
