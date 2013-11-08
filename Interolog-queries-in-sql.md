@@ -21,11 +21,20 @@ After ingesting this data, we have two tables.  These are viewable as public dat
 1. [Protein](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/proteins.csv): information about proteins, species, and orthology groups.
 2. [AllInteraction](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/AllInteraction): pairs of proteins that share an interaction.
 
-Our first step is to perform some basic sanity checks of the data.  Recall that an ortholog is defined as pairs of proteins in different species that are descendent from a common ancestor.  It follows that their should be at most a single member of an orthology group per species.  We can verify this property using a simple aggregation query in SQL.  In this case, we focus on mice proteins (whose scientific name is Mus musculus).
+Our first step is to perform some basic sanity checks of the data.  Recall that an ortholog is defined as pairs of proteins in different species that are descendent from a common ancestor.  It follows that their should be at most a single member of an orthology group per species.  We can verify this property using a [simple aggregation query](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/MouseOrthologyGroupSize) in SQL.  In this case, we focus on mice proteins (whose scientific name is Mus musculus).
 
 ```sql
-SELECT oma_group, c=count(*)
+SELECT oma_group, count(*)
   FROM [ajw123@washington.edu].[proteins.csv]
   WHERE species LIKE 'Mus musculus%'
   GROUP BY oma_group;
 ​```
+
+SQL makes it easy to express other forms of analyses.  For example, this query [tells us](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/OrthologyGroupSize) that the average orthology group size is 7.
+
+```sql
+SELECT AVG(GroupCount.count) FROM (
+SELECT oma_group, count=count(*)
+  FROM [ajw123@washington.edu].[proteins.csv]
+  GROUP BY oma_group) GroupCount;​
+```
