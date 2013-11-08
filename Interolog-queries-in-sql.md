@@ -1,6 +1,4 @@
 
-## Interolog Background ##
-
 Biology researchers are interested in patterns of protein interactions.  These [http://en.wikipedia.org/wiki/Protein–protein_interaction](protein interaction networks) are fundamental to many cellular processes, including DNA replication, transcription, and signaling.  Unfortunately, our knowledge of protein/protein interactions is incomplete.  Studying interactions is difficult and time-consuming.  There are [dozens of techniques](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC239356/pdf/590094.pdf), with different tradeoffs in terms of cost, applicability, and accuracy.
 
 <img src="http://upload.wikimedia.org/wikipedia/commons/thumb/5/56/1dfj_RNAseInhibitor-RNAse_complex.jpg/227px-1dfj_RNAseInhibitor-RNAse_complex.jpg" style="float:right">
@@ -13,4 +11,16 @@ This basic intuition is captured in the concept of [interologs](http://en.wikipe
 
 ## Analyzing Interologs with SQL
 
-It is straightforward to model 
+A running theme in our work is exploring the use of relational databases for analyzing scientific data.  Our goal here is to perform basic analysis of interologs using SQL.  We leverage the [SQLShare](http://escience.washington.edu/sqlshare) service developed at the University of Washington.  SQLShare is a cloud-backed SQL database with a web front-end.  It lowers the barrier to entry by automatically creating and populating database tables based on raw tabular data.
+
+Our first step is to find and upload the appropriate data. We leverage the [uniprot](http://www.uniprot.org) database to obtain information about proteins.  For each protein, we care about its unique ID, its species, and its orthology group.  The information in uniprot is nested, so we wrote a simple Python script (18 lines) to flatten the data into a format suitable for bulk loading into SQLServer.  The analysis here uses the SwissProt entries within uniprot; we use the embedded OMA orthology group information.
+
+We also leverage the [database of interacting proteins](http://dip.doe-mbi.ucla.edu/dip/Main.cgi) (or DIP).  Each entry in DIP represent an interaction between a pair of proteins.  We model these as undirected edges in a protein graph.
+
+After ingesting this data, we have two tables.  These are viewable as public datasets on the SQLShare site:
+
+1) [Protein][(https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/proteins.csv): information about proteins, species, and orthology groups.
+2) [AllInteraction](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/AllInteraction): pairs of proteins that share an interaction.
+
+
+
