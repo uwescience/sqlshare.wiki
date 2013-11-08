@@ -1,4 +1,3 @@
-
 Biology researchers are interested in patterns of protein interactions.  These [http://en.wikipedia.org/wiki/Protein–protein_interaction](protein interaction networks) are fundamental to many cellular processes, including DNA replication, transcription, and signaling.  Unfortunately, our knowledge of protein/protein interactions is incomplete.  Studying interactions is difficult and time-consuming.  There are [dozens of techniques](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC239356/pdf/590094.pdf), with different tradeoffs in terms of cost, applicability, and accuracy.
 
 <img src="http://upload.wikimedia.org/wikipedia/commons/thumb/5/56/1dfj_RNAseInhibitor-RNAse_complex.jpg/227px-1dfj_RNAseInhibitor-RNAse_complex.jpg" style="float:right">
@@ -19,8 +18,8 @@ We also leverage the [database of interacting proteins](http://dip.doe-mbi.ucla.
 
 After ingesting this data, we have two tables.  These are viewable as public datasets on the SQLShare site:
 
-1) [Protein][(https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/proteins.csv): information about proteins, species, and orthology groups.
-2) [AllInteraction](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/AllInteraction): pairs of proteins that share an interaction.
+1. [Protein](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/proteins.csv): information about proteins, species, and orthology groups.
+2. [AllInteraction](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%40washington.edu/AllInteraction): pairs of proteins that share an interaction.
 
 
 
