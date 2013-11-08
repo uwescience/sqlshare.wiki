@@ -25,9 +25,9 @@ Our first step is to perform some basic sanity checks of the data.  Recall that 
 
 ```sql
 SELECT oma_group, count(*)
-  FROM [ajw123@washington.edu].[proteins.csv]
-  WHERE species LIKE 'Mus musculus%'
-  GROUP BY oma_group;
+FROM [ajw123@washington.edu].[proteins.csv]
+WHERE species LIKE 'Mus musculus%'
+GROUP BY oma_group;
 ​```
 
 SQL makes it easy to express other forms of analyses.  For example, this query [tells us](https://sqlshare.escience.washington.edu/sqlshare#s=query/ajw123%2540washington.edu/OrthologyGroupSize) that the average orthology group size is 7.
@@ -35,6 +35,6 @@ SQL makes it easy to express other forms of analyses.  For example, this query [
 ```sql
 SELECT AVG(GroupCount.count) FROM (
 SELECT oma_group, count=count(*)
-  FROM [ajw123@washington.edu].[proteins.csv]
-  GROUP BY oma_group) GroupCount;​
+FROM [ajw123@washington.edu].[proteins.csv]
+GROUP BY oma_group) GroupCount;​
 ```
