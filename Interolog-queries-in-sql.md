@@ -67,4 +67,4 @@ SELECT m1.uniprot_accession, hi.group2
 
 ## Contributors
 
-Many thanks go to our collaborators at Berkeley: (http://phylogenomics.berkeley.edu/members/kimmen/)[Kimmen Sjölander] and Cyrus Afrasiabi.
+Many thanks go to our collaborators at Berkeley: [Kimmen Sjölander](http://phylogenomics.berkeley.edu/members/kimmen/) and Cyrus Afrasiabi.
