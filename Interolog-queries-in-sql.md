@@ -64,3 +64,7 @@ SELECT m1.uniprot_accession, hi.group2
     SELECT * FROM [ajw123@washington.edu].[MouseInteractions] mi
     WHERE mi.id1=m1.uniprot_accession AND mi.group2=hi.group2);
 ```
+
+## Contributors
+
+Many thanks go to our collaborators at Berkeley: (http://phylogenomics.berkeley.edu/members/kimmen/)[Kimmen Sjölander] and Cyrus Afrasiabi.
