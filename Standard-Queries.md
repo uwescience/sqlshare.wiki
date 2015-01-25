@@ -187,7 +187,7 @@ _[table1].[column_of_interest]=[table2].[column_of_interest]_ -- Identifies whic
 NOTE:  The code above can be simplified using the WHERE command.  This command can be a bit more intuitive than the LEFT JOIN.  Here's the same query as above, rewritten using the WHERE command instead of LEFT JOIN:
 
     SELECT * 
-    FROM [table1]
+    FROM [table1], [table2]
     WHERE [table1].[column_of_interest]=[table2].[column_of_interest]
 
 
